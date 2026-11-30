@@ -7,7 +7,17 @@
             <h1 class="text-2xl font-bold">{{ $product->name }}</h1>
             <p class="text-stone-500 mb-2">{{ $product->category->name }}</p>
             <p class="mb-4">{{ $product->description }}</p>
-            <p class="text-2xl text-amber-700 font-bold mb-4">S/ {{ number_format($product->price, 2) }}</p>
+
+            <!-- Precio con lógica de oferta -->
+            <div class="mb-4 flex items-center gap-3">
+                @if($product->discount_price)
+                    <span class="text-2xl text-amber-700 font-bold">S/ {{ number_format($product->discount_price, 2) }}</span>
+                    <span class="text-lg text-gray-400 line-through">S/ {{ number_format($product->price, 2) }}</span>
+                    <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">¡OFERTA!</span>
+                @else
+                    <span class="text-2xl text-amber-700 font-bold">S/ {{ number_format($product->price, 2) }}</span>
+                @endif
+            </div>
 
             <form method="POST" action="{{ route('cart.add', $product) }}" class="flex gap-2">
                 @csrf

@@ -28,11 +28,25 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')
+           ->path('admin')
+             //->homeUrl('/admin')
             ->login()
             ->brandName('🥖 Panadería Virtual')
             ->font('Inter')
             ->darkMode(false)
+
+            ->navigationItems([
+    \Filament\Navigation\NavigationItem::make('Ir a la tienda')
+        ->url('/tienda')
+        ->icon('heroicon-o-shopping-bag')
+        ->sort(100),
+])
+->renderHook(
+    \Filament\View\PanelsRenderHook::USER_MENU_BEFORE,
+    fn () => new \Illuminate\Support\HtmlString(
+        '<a href="/tienda" class="text-sm font-semibold text-amber-700 hover:underline mr-4">Ir a la tienda</a>'
+    )
+)
             ->colors([
                 'primary' => Color::Amber,
                 'gray' => Color::Stone,

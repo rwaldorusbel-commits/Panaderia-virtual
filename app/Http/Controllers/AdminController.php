@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Product;
 use App\Models\Order;
-use App\Models\Insumo; // 👈 1. Descomentado
+use App\Models\Insumo;
 use App\Models\Category;
 
 class AdminController extends Controller
@@ -50,6 +50,7 @@ class AdminController extends Controller
             'category_id' => 'required|exists:categories,id',
         ]);
 
+        // 👇 Unificamos la creación en un solo bloque
         Product::create([
             'name' => $request->name,
             'slug' => \Illuminate\Support\Str::slug($request->name),
@@ -59,6 +60,8 @@ class AdminController extends Controller
             'category_id' => $request->category_id,
             'is_active' => $request->has('is_active') ? 1 : 0,
             'image' => 'https://via.placeholder.com/150',
+            'allergens' => $request->allergens ?? null, // Lo agregamos por si acaso
+            'discount_price' => $request->discount_price ?: null, // 👈 Lógica de oferta
         ]);
 
         return redirect()->route('admin.productos')->with('success', 'Producto creado exitosamente.');
@@ -79,6 +82,7 @@ class AdminController extends Controller
             'category_id' => 'required|exists:categories,id',
         ]);
 
+        // 👇 Unificamos la actualización en un solo bloque
         $product->update([
             'name' => $request->name,
             'slug' => \Illuminate\Support\Str::slug($request->name),
@@ -87,6 +91,8 @@ class AdminController extends Controller
             'stock' => $request->stock,
             'category_id' => $request->category_id,
             'is_active' => $request->has('is_active') ? 1 : 0,
+            'allergens' => $request->allergens ?? null, // Lo agregamos por si acaso
+            'discount_price' => $request->discount_price ?: null, // 👈 Lógica de oferta
         ]);
 
         return redirect()->route('admin.productos')->with('success', 'Producto actualizado correctamente.');
@@ -99,11 +105,11 @@ class AdminController extends Controller
     }
 
     // ==========================================
-    // 3. INSUMOS (CRUD completo - ¡Esto era lo que faltaba!)
+    // 3. INSUMOS
     // ==========================================
     public function insumos()
     {
-        $insumos = Insumo::all(); // 👈 2. Ahora sí trae los datos reales
+        $insumos = Insumo::all();
         return view('admin.insumos', compact('insumos'));
     }
 

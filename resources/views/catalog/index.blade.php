@@ -17,4 +17,8 @@
     </div>
 
     <div class="mt-6">{{ $products->links() }}</div>
+
+    @if($current?->slug === 'tortas')
+        <x-cake-customizer />
+    @endif
 @endsection

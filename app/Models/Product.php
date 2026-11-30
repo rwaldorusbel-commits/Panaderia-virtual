@@ -9,7 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Product extends Model
 {
-    protected $fillable = ['category_id', 'name', 'slug', 'description', 'price', 'image', 'stock', 'is_active'];
+    // 👇 Agregamos 'allergens' al final de la lista
+    protected $fillable = ['category_id', 'name', 'slug', 'description', 'price', 'image', 'stock', 'is_active', 'allergens'
+,'discount_price'];
 
     protected $casts = ['price' => 'decimal:2', 'is_active' => 'boolean'];
 

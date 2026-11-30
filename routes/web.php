@@ -22,7 +22,7 @@ Route::get('/', function () {
 // ==========================================
 // RUTAS DE ADMINISTRADOR (Protegidas)
 // ==========================================
-Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+Route::middleware('auth')->prefix('gestion')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('dashboard');
 
     // --- Rutas de Productos ---
@@ -40,6 +40,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/insumos/{insumo}/editar', [AdminController::class, 'editarInsumo'])->name('insumos.edit');
     Route::put('/insumos/{insumo}', [AdminController::class, 'actualizarInsumo'])->name('insumos.update');
     Route::delete('/insumos/{insumo}', [AdminController::class, 'eliminarInsumo'])->name('insumos.destroy');
+
 
     // --- Rutas de Pedidos ---
     Route::get('/pedidos', [AdminController::class, 'pedidos'])->name('pedidos');

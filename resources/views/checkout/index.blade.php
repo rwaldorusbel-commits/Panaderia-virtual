@@ -72,7 +72,13 @@
         <label>Notas
             <textarea name="notes" class="border rounded w-full p-2">{{ old('notes') }}</textarea>
         </label>
-
+       <label>Horario de entrega/recojo
+    <select name="delivery_time" class="border rounded w-full p-2">
+        <option value="10:00 - 12:00">10:00 AM - 12:00 PM</option>
+        <option value="12:00 - 14:00">12:00 PM - 02:00 PM</option>
+        <option value="16:00 - 18:00">04:00 PM - 06:00 PM</option>
+    </select>
+</label>
         <div class="border-t pt-4 mt-2">
             <p class="flex justify-between">
                 <span>Subtotal:</span>

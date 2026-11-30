@@ -66,6 +66,18 @@
                     <a href="{{ route('admin.pedidos') }}" class="text-green-500 text-sm font-semibold hover:underline mt-2 inline-block">Ver lista &rarr;</a>
                 </div>
             </div>
+
+            <!-- 👇 NUEVA: Tarjeta Categorías -->
+            <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500 flex items-center gap-4 hover:shadow-lg transition">
+                <div class="bg-purple-100 text-purple-500 p-4 rounded-full text-2xl">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">Categorías</h2>
+                    <p class="text-gray-500 text-sm">Organiza tu catálogo</p>
+                    <a href="{{ route('filament.admin.resources.categories.index') }}" class="text-purple-500 text-sm font-semibold hover:underline mt-2 inline-block">Ver lista &rarr;</a>
+                </div>
+            </div>
         </div>
     </div>
 </body>

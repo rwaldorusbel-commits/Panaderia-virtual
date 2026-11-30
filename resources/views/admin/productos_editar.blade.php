@@ -34,6 +34,10 @@
                     <label class="block text-gray-700 font-bold mb-2">Precio ($)</label>
                     <input type="number" step="0.01" name="price" value="{{ $product->price }}" class="w-full border p-2 rounded" required>
                 </div>
+                <div class="mb-4">
+    <label class="block text-gray-700 font-bold mb-2">Precio de Oferta (Opcional)</label>
+    <input type="number" step="0.01" name="discount_price" value="{{ old('discount_price', $product->discount_price ?? '') }}" class="w-full border border-gray-300 p-2 rounded" placeholder="Ej: 1.00 (Si lo dejas vacío, no hay oferta)">
+</div>
                 <div class="w-1/2">
                     <label class="block text-gray-700 font-bold mb-2">Stock</label>
                     <input type="number" name="stock" value="{{ $product->stock }}" class="w-full border p-2 rounded" required>
