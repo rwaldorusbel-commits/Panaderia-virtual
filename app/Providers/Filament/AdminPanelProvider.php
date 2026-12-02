@@ -31,7 +31,7 @@ class AdminPanelProvider extends PanelProvider
            ->path('admin')
              //->homeUrl('/admin')
             ->login()
-            ->brandName('🥖 Panadería Virtual')
+            ->brandName('🥖 TANTA WASI')
             ->font('Inter')
             ->darkMode(false)
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Panel de Administración - Panadería Virtual</title>
+    <title>Panel de Administración - TANTA WASI</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -11,7 +11,7 @@
 
     <nav class="bg-[#a0522d] text-white p-4 shadow-md flex justify-between items-center">
        <a href="{{ route('filament.admin.resources.categories.index') }}" class="text-purple-500 text-sm font-semibold hover:underline mt-2 inline-block">Ver lista &rarr;</a>
-            🥖 Panadería Virtual <span class="text-sm bg-orange-700 px-2 py-1 rounded">Admin</span>
+            🥖 TANTA WASI  <span class="text-sm bg-orange-700 px-2 py-1 rounded">Admin</span>
         </a>
         <div class="flex gap-4">
             <a href="/tienda" class="hover:underline">Ir a la tienda</a>

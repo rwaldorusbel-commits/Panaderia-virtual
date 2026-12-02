@@ -32,6 +32,14 @@ class Product extends Model
     }
 
     /**
+     * Un producto está agotado cuando su stock llega a 0.
+     */
+    public function getAgotadoAttribute(): bool
+    {
+        return $this->stock <= 0;
+    }
+
+    /**
      * Costo de producir UNA unidad del producto según su receta.
      */
     public function unitCost(): float

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Insumos - Panadería Virtual</title>
+    <title>Insumos - TANTA WASI</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -11,7 +11,7 @@
     <!-- Menú Superior -->
     <nav class="bg-[#a0522d] text-white p-4 shadow-md flex justify-between items-center">
         <h1 class="text-2xl font-bold flex items-center gap-2">
-            🥖 Panadería Virtual <span class="text-sm bg-orange-700 px-2 py-1 rounded">Admin</span>
+            🥖 TANTA WASI <span class="text-sm bg-orange-700 px-2 py-1 rounded">Admin</span>
         </h1>
         <div class="flex gap-4">
             <a href="{{ route('catalog.index') }}" class="hover:underline">Ir a la tienda</a>

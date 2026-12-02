@@ -156,6 +156,16 @@ class AdminController extends Controller
         return redirect()->route('admin.insumos')->with('success', 'Insumo actualizado correctamente.');
     }
 
+    public function updateStock(Request $request, Product $product)
+{
+    $data = $request->validate([
+        'stock' => 'required|integer|min:0',
+    ]);
+
+    $product->update(['stock' => $data['stock']]);
+
+    return back()->with('status', "Stock de {$product->name} actualizado a {$data['stock']}.");
+}
     public function eliminarInsumo(Insumo $insumo)
     {
         $insumo->delete();

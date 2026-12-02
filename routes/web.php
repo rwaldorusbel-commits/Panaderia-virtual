@@ -32,6 +32,7 @@ Route::middleware('auth')->prefix('gestion')->name('admin.')->group(function () 
     Route::get('/productos/{product}/editar', [AdminController::class, 'editarProducto'])->name('productos.edit');
     Route::put('/productos/{product}', [AdminController::class, 'actualizarProducto'])->name('productos.update');
     Route::delete('/productos/{product}', [AdminController::class, 'eliminarProducto'])->name('productos.destroy');
+     Route::patch('/productos/{product}/stock', [AdminController::class, 'updateStock'])->name('productos.stock');
 
     // --- Rutas de Insumos 👇 (Estas eran las que faltaban) ---
     Route::get('/insumos', [AdminController::class, 'insumos'])->name('insumos');
@@ -79,5 +80,6 @@ Route::middleware('auth')->group(function () {
 // RUTAS PÚBLICAS
 // ==========================================
 Route::post('/webhooks/pago', [PaymentWebhookController::class, 'handle'])->name('webhooks.payment');
+
 
 require __DIR__.'/auth.php';
